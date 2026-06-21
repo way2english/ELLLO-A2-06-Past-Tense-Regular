@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Way2English — A2-06 Past Tense Regular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4361ee; --violet:#7c3aed; --teal:#0d9488;
+  --green:#16a34a; --red:#dc2626;
+  --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --shadow:0 4px 24px rgba(67,97,238,.10); --radius:16px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text);
+  padding-bottom:90px;
+}
+.hero{
+  background:linear-gradient(135deg,#1e3a8a 0%,#4361ee 55%,#7c3aed 100%);
+  color:#fff; padding:32px 20px 28px; text-align:center;
+}
+.hero h1{ margin:0 0 6px; font-size:24px; font-weight:800; }
+.hero p{ margin:0; opacity:.9; font-size:14px; }
+.stepper{
+  display:flex; overflow-x:auto; gap:8px; padding:14px 12px; background:#fff;
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;
+  -webkit-overflow-scrolling:touch;
+}
+.step-btn{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:var(--bg); border:1px solid var(--border); border-radius:12px;
+  padding:8px 12px; cursor:pointer; font-family:inherit; font-size:11px; color:var(--muted);
+  font-weight:600; min-width:64px; transition:.2s;
+}
+.step-btn .ic{ font-size:18px; }
+.step-btn.active{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.step-btn.done{ background:#dcfce7; border-color:var(--green); color:var(--green); }
+.step-btn.done.active{ background:var(--green); color:#fff; }
+.container{ max-width:760px; margin:0 auto; padding:18px 14px; }
+.step-panel{ display:none; }
+.step-panel.active{ display:block; animation:fadeUp .35s ease both; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:18px; margin-bottom:16px;
+}
+.card h2{ margin:0 0 12px; font-size:18px; font-weight:800; }
+.nav-row{ display:flex; justify-content:space-between; gap:10px; margin-top:8px; }
+.nav-btn{
+  flex:1; padding:12px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+  cursor:pointer; font-family:inherit; background:var(--blue); color:#fff;
+}
+.nav-btn.secondary{ background:var(--bg); color:var(--text); border:1px solid var(--border); }
+.vimeo-wrap{ position:relative; padding-bottom:56.25%; height:0; border-radius:14px; overflow:hidden; margin-bottom:16px; }
+.vimeo-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.conv-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.conv-list div{
+  background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px;
+  font-size:13px; font-weight:600;
+}
+.conv-img{ display:block; width:100%; border-radius:12px; margin-bottom:12px; }
+audio{ display:block; width:100%; margin-bottom:16px; }
+.quiz-q{ margin-bottom:16px; }
+.quiz-q p{ font-weight:700; margin:0 0 8px; font-size:14px; }
+.quiz-opt{
+  display:block; width:100%; text-align:left; padding:10px 14px; margin-bottom:6px;
+  border:1px solid var(--border); border-radius:10px; background:#fff; cursor:pointer;
+  font-family:inherit; font-size:13px; color:var(--text); transition:.15s;
+}
+.quiz-opt:hover:not(:disabled){ border-color:var(--blue); }
+.quiz-opt.correct{ background:#dcfce7; border-color:var(--green); color:#166534; font-weight:700; }
+.quiz-opt.wrong{ background:#fee2e2; border-color:var(--red); color:#991b1b; }
+.quiz-opt:disabled{ cursor:default; }
+.quiz-result{ margin-top:8px; padding:10px 14px; border-radius:10px; font-weight:800; font-size:14px; text-align:center; }
+.quiz-result.pass{ background:#dcfce7; color:#166534; }
+.quiz-result.fail{ background:#fef9c3; color:#854d0e; }
+.pzl-line{ font-size:14px; line-height:2.4; margin-bottom:6px; }
+.pzl-sel{
+  font-family:inherit; font-size:13px; padding:4px 8px; border-radius:8px; border:1px solid var(--border);
+  background:#fff; color:var(--text); margin:0 3px;
+}
+.pzl-sel.correct{ border-color:var(--green); background:#dcfce7; color:#166534; font-weight:700; }
+.pzl-sel.wrong{ border-color:var(--red); background:#fee2e2; color:#991b1b; }
+.pzl-audio-label{ font-size:12px; color:var(--muted); font-style:italic; margin:14px 0 6px; }
+.check-btn{
+  padding:10px 18px; border-radius:10px; border:none; background:var(--teal); color:#fff;
+  font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; margin-top:6px;
+}
+.pzl-score{ margin-top:8px; font-weight:800; font-size:14px; color:var(--violet); }
+.car-slide{ display:none; }
+.car-slide.active{ display:block; animation:fadeUp .3s ease both; }
+.reading-conv{ font-size:15px; line-height:2; }
+.reading-speaker{ font-weight:800; color:var(--blue); }
+.reading-line{ margin-bottom:4px; }
+.hint-box{
+  background:#eef2ff; border:1px dashed var(--blue); border-radius:10px; padding:10px 14px;
+  font-size:13px; color:var(--blue); font-weight:600; margin-bottom:14px; text-align:center;
+}
+.car-nav{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+.car-nav button{
+  padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:#fff;
+  font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;
+}
+.car-nav button:disabled{ opacity:.4; cursor:default; }
+.car-counter{ font-weight:800; color:var(--muted); font-size:13px; }
+.fc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.fc-card{ position:relative; height:130px; cursor:pointer; perspective:1000px; }
+.fc-inner{ position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.fc-card.flipped .fc-inner{ transform:rotateY(180deg); }
+.fc-front,.fc-back{
+  position:absolute; inset:0; border-radius:12px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:10px; backface-visibility:hidden;
+  font-size:13px; font-weight:700;
+}
+.fc-front{ background:linear-gradient(135deg,#1e3a8a,#4361ee,#7c3aed); color:#fff; }
+.fc-front .hint{ font-size:11px; font-weight:500; opacity:.85; margin-top:6px; }
+.fc-back{ background:#fff; border:1px solid var(--border); color:var(--text); transform:rotateY(180deg); }
+.flip-all-btn{
+  display:block; width:100%; padding:12px; border-radius:12px; border:none;
+  background:var(--blue); color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;
+  margin-bottom:14px;
+}
+.sp-line{ font-size:14px; line-height:2; margin-bottom:6px; }
+.sp-role{ font-weight:800; color:var(--violet); margin-right:6px; }
+.sp-blank{ display:inline-block; width:260px; border-bottom:2px dashed var(--violet); color:var(--muted); font-size:13px; font-style:italic; }
+.sp-interview-note{ font-size:12px; color:var(--muted); font-style:italic; text-align:center; margin-bottom:16px; }
+.results-fab{
+  position:fixed; bottom:18px; right:18px; background:var(--violet); color:#fff; border:none;
+  border-radius:30px; padding:14px 18px; font-weight:800; font-size:14px; cursor:pointer;
+  box-shadow:0 6px 20px rgba(124,58,237,.4); z-index:100; font-family:inherit;
+}
+.modal-overlay{
+  display:none; position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:200;
+  align-items:center; justify-content:center; padding:16px;
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{
+  background:#fff; border-radius:16px; padding:22px; max-width:420px; width:100%;
+  max-height:85vh; overflow-y:auto;
+}
+.modal-box h2{ margin-top:0; }
+.modal-box table{ width:100%; border-collapse:collapse; font-size:14px; margin-bottom:12px; }
+.modal-box td{ padding:6px 4px; border-bottom:1px solid var(--border); }
+.modal-total{ text-align:center; font-size:20px; font-weight:800; margin:10px 0 14px; }
+.modal-box textarea{
+  width:100%; height:160px; font-family:'JetBrains Mono',monospace; font-size:12px;
+  border:1px solid var(--border); border-radius:10px; padding:10px; resize:vertical;
+}
+.modal-close{
+  margin-top:12px; width:100%; padding:12px; border-radius:10px; border:none;
+  background:var(--bg); border:1px solid var(--border); font-weight:700; cursor:pointer; font-family:inherit;
+}
+.copy-btn{
+  margin-top:8px; width:100%; padding:12px; border-radius:10px; border:none;
+  background:var(--teal); color:#fff; font-weight:700; cursor:pointer; font-family:inherit;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Way2English — A2-06</h1>
+  <p>Past Tense Regular — минулий час (правильні дієслова)</p>
+</div>
+<div class="stepper" id="stepper"></div>
+<div class="container">
+
+  <!-- STEP 0: WATCH -->
+  <div class="step-panel active" id="panel-0">
+    <div class="card">
+      <h2>🎬 Watch</h2>
+      <div class="vimeo-wrap">
+        <iframe src="https://player.vimeo.com/video/950450492" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <h3 style="font-size:15px;font-weight:700;color:var(--violet);margin-bottom:10px;">У цьому відео 4 розмови:</h3>
+      <div class="conv-list">
+        <div>1️⃣ Прибирання (Chores)</div>
+        <div>2️⃣ Книга майя (History Book)</div>
+        <div>3️⃣ Пропущене заняття (Missed Class)</div>
+        <div>4️⃣ Zoom з друзями (Friends)</div>
+      </div>
+      <div class="nav-row"><button class="nav-btn" onclick="goStep(1)">Далі →</button></div>
+    </div>
+  </div>
+
+  <!-- STEP 1: СЛОВА (Quizlet) -->
+  <div class="step-panel" id="panel-1">
+    <div class="card">
+      <h2>📚 Слова</h2>
+      <p style="font-size:13px;color:var(--muted);margin:-4px 0 14px;">Вивчи слова уроку у Quizlet — натискай картки щоб перевертати</p>
+      <iframe src="https://quizlet.com/1119384163/match/embed?i=37cc42&x=1jj1" height="500" width="100%" style="border:0;border-radius:12px;"></iframe>
+      <div class="nav-row" style="margin-top:14px;">
+        <button class="nav-btn secondary" onclick="goStep(0)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(2)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 2-5 -->
+  <div class="step-panel" id="panel-2"></div>
+  <div class="step-panel" id="panel-3"></div>
+  <div class="step-panel" id="panel-4"></div>
+  <div class="step-panel" id="panel-5"></div>
+
+  <!-- STEP 6: ПАЗЛ -->
+  <div class="step-panel" id="panel-6">
+    <div class="card">
+      <h2>🧩 Пазл</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:-4px;">Обери правильне слово з випадаючого списку.</p>
+    </div>
+    <div id="puzzleContainer"></div>
+    <div class="card">
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(5)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(7)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7: ЧИТАННЯ -->
+  <div class="step-panel" id="panel-7">
+    <div class="card">
+      <h2>📖 Читання</h2>
+      <div class="hint-box">🇺🇦 Прочитай репліку англійською та переклади усно</div>
+      <div id="readingSlides"></div>
+      <div class="car-nav">
+        <button id="rprev" onclick="carNav('r',-1)" disabled>← Назад</button>
+        <span class="car-counter" id="rcounter">1 / 4</span>
+        <button id="rnext" onclick="carNav('r',1)">Далі →</button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(6)">← Крок 6</button>
+        <button class="nav-btn" onclick="goStep(8)">Крок 9 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 8: КАРТКИ -->
+  <div class="step-panel" id="panel-8">
+    <div class="card">
+      <h2>🃏 Картки</h2>
+      <button class="flip-all-btn" onclick="flipAll()">🔄 Перевернути всі</button>
+      <div class="fc-grid" id="fcGrid"></div>
+      <div class="nav-row" style="margin-top:14px;">
+        <button class="nav-btn secondary" onclick="goStep(7)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(9)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 9: ГОВОРИМО -->
+  <div class="step-panel" id="panel-9">
+    <div class="card">
+      <h2>🗣️ Говоримо</h2>
+      <div id="speakingSlides"></div>
+      <div class="car-nav">
+        <button id="spprev" onclick="carNav('sp',-1)" disabled>← Назад</button>
+        <span class="car-counter" id="spcounter">1 / 4</span>
+        <button id="spnext" onclick="carNav('sp',1)">Далі →</button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(8)">← Назад</button>
+        <button class="nav-btn" onclick="openResults()">📊 Результати</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button class="results-fab" onclick="openResults()">📊 Результати <span id="fabScore">0/0</span></button>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal-box">
+    <h2>📊 Результати</h2>
+    <table><tbody id="resultsBody"></tbody></table>
+    <div class="modal-total" id="resultsTotal"></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">Скопіюй звіт та надішли вчителю:</p>
+    <textarea id="resultsText" readonly></textarea>
+    <button class="copy-btn" onclick="copyResults()">📋 Скопіювати звіт</button>
+    <button class="modal-close" onclick="closeResults()">Закрити</button>
+  </div>
+</div>
+
+<script>
+const CONVS = [
+  {
+    title: 'Conversation 1 — Chores',
+    img: 'A2-06-1-Past-Tense-Regular.jpg',
+    audio: 'A2-06-1-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-1-Past-Tense-Regular.mp3',
+    text: [
+      { role: 'Man', line: 'So what did you do yesterday?' },
+      { role: 'Woman', line: 'Nothing much, just chores. I washed the dishes, vacuumed, and mopped the floors.' },
+      { role: 'Man', line: 'Yeah, me too.' },
+      { role: 'Woman', line: 'Really, are you a clean freak?' },
+      { role: 'Man', line: 'Not so much, but my place needed a good cleaning.' },
+      { role: 'Woman', line: 'Was your place pretty dirty?' },
+      { role: 'Man', line: 'Yeah, it was pretty bad. But I cleaned the bathroom, picked up my dirty clothes, washed them and emptied the rubbish, so now it looks respectable.' },
+      { role: 'Woman', line: 'Yeah, you can only put things off for so long.' },
+      { role: 'Man', line: "That's right." },
+    ],
+    questions: [
+      { q: 'What did the woman do yesterday?', opts: ['went shopping', 'did household chores', 'visited friends', 'cooked dinner'], ans: 1 },
+      { q: 'What did the man clean?', opts: ['only the kitchen', 'nothing at all', 'the bathroom and emptied rubbish', 'the windows'], ans: 2 },
+      { q: 'What does "put things off" mean?', opts: ['to finish early', 'to delay doing something', 'to clean thoroughly', 'to pick up clothes'], ans: 1 },
+    ]
+  },
+  {
+    title: 'Conversation 2 — History Book',
+    img: 'A2-06-2-Past-Tense-Regular.jpg',
+    audio: 'A2-06-2-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-2-Past-Tense-Regular.mp3',
+    text: [
+      { role: 'Man', line: 'What are you reading?' },
+      { role: 'Woman', line: 'A history book about the Mayans. I just started it though.' },
+      { role: 'Man', line: 'Oh cool. I just watched a documentary about them. It was fascinating.' },
+      { role: 'Woman', line: 'Yeah, I learned about them in college so this book piqued my interest.' },
+      { role: 'Man', line: 'Is it any good?' },
+      { role: 'Woman', line: "So far so good. I already learned a few things I didn't know." },
+      { role: 'Man', line: "Well, can I borrow it when you're finished?" },
+      { role: 'Woman', line: 'I would, but I borrowed it from the library.' },
+      { role: 'Man', line: "Ah, got it. I'll try to check it out then." },
+    ],
+    questions: [
+      { q: 'What is the woman reading about?', opts: ['the Romans', 'the Mayans', 'the Egyptians', 'the Greeks'], ans: 1 },
+      { q: 'What did the man watch recently?', opts: ['a movie', 'a TV show', 'a documentary', 'a lecture'], ans: 2 },
+      { q: "Why can't the man borrow the book?", opts: ["It's the woman's book", 'It was borrowed from the library', "It's too difficult", 'She lost it'], ans: 1 },
+    ]
+  },
+  {
+    title: 'Conversation 3 — Missed Class',
+    img: 'A2-06-3-Past-Tense-Regular.jpg',
+    audio: 'A2-06-3-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-3-Past-Tense-Regular.mp3',
+    text: [
+      { role: 'Man', line: 'I missed class yesterday. What did you do in class?' },
+      { role: 'Woman', line: 'Not much. The teacher just reviewed past lessons.' },
+      { role: 'Man', line: 'Oh yeah. What did she go over?' },
+      { role: 'Woman', line: 'She mainly talked about the essay assignment and how to write the paper.' },
+      { role: 'Man', line: 'Did she give any homework?' },
+      { role: 'Woman', line: 'Yes, but she posted it on the class website.' },
+      { role: 'Man', line: "OK, I'll check it out then. Thanks." },
+    ],
+    questions: [
+      { q: 'Why does the man not know what happened in class?', opts: ['He was sleeping', 'He missed class', 'He forgot', 'He left early'], ans: 1 },
+      { q: 'What did the teacher mainly talk about?', opts: ['a new lesson', 'the essay assignment', 'grammar rules', 'vocabulary'], ans: 1 },
+      { q: 'Where can the man find the homework?', opts: ['in his notebook', 'from a classmate', 'on the class website', 'in the textbook'], ans: 2 },
+    ]
+  },
+  {
+    title: 'Conversation 4 — Zoom Friends',
+    img: 'A2-06-4-Past-Tense-Regular.jpg',
+    audio: 'A2-06-4-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-4-Past-Tense-Regular.mp3',
+    text: [
+      { role: 'Man', line: 'What did you do last night?' },
+      { role: 'Woman', line: 'I just stayed home and talked with my friends on Zoom.' },
+      { role: 'Man', line: 'Friends from work?' },
+      { role: 'Woman', line: 'No, friends I studied with in college.' },
+      { role: 'Man', line: "Oh, that's so cool that you are still friends." },
+      { role: 'Woman', line: 'Well, we kind of lost touch with each other, but we recently reunited on Facebook.' },
+      { role: 'Man', line: 'I should do that with my old army buddies.' },
+      { role: 'Woman', line: "You should. It's a lot of fun. We all enjoyed seeing each other again." },
+    ],
+    questions: [
+      { q: 'What did the woman do last night?', opts: ['went out with friends', 'talked on Zoom', 'watched a movie', 'did homework'], ans: 1 },
+      { q: "Who are the woman's friends?", opts: ['coworkers', 'college friends', 'army buddies', 'neighbors'], ans: 1 },
+      { q: 'How did they reconnect?', opts: ['by phone call', 'through email', 'on Facebook', 'at a party'], ans: 2 },
+    ]
+  },
+];
+
+const PUZZLES = [
+  {
+    title: 'Conversation 1 — Chores',
+    audio: 'A2-06-1-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-1-Past-Tense-Regular.mp3',
+    bank: ['needed','mopped','off','did','pretty','clean','washed','dirty'],
+    lines: [
+      { pre: 'Man: So what ', word: 'did', post: ' you do yesterday?' },
+      { pre: 'Woman: I ', word: 'washed', post: ' the dishes, vacuumed, and ', pre2: '', word2: 'mopped', post2: ' the floors.' },
+      { pre: 'Woman: Really, are you a ', word: 'clean', post: ' freak?' },
+      { pre: 'Man: Not so much, but my place ', word: 'needed', post: ' a good cleaning.' },
+      { pre: 'Woman: Was your place ', word: 'pretty', post: ' dirty?' },
+      { pre: 'Man: I picked up my ', word: 'dirty', post: ' clothes, washed them and emptied the rubbish.' },
+      { pre: 'Woman: You can only put things ', word: 'off', post: ' for so long.' },
+    ]
+  },
+  {
+    title: 'Conversation 2 — History Book',
+    audio: 'A2-06-2-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-2-Past-Tense-Regular.mp3',
+    bank: ['learned','piqued','borrow','check','history','already','documentary','library'],
+    lines: [
+      { pre: 'Woman: A ', word: 'history', post: ' book about the Mayans.' },
+      { pre: 'Man: I just watched a ', word: 'documentary', post: ' about them.' },
+      { pre: 'Woman: I ', word: 'learned', post: ' about them in college so this book ', pre2: '', word2: 'piqued', post2: ' my interest.' },
+      { pre: 'Woman: I ', word: 'already', post: " learned a few things I didn't know." },
+      { pre: 'Man: Can I ', word: 'borrow', post: " it when you're finished?" },
+      { pre: 'Woman: I borrowed it from the ', word: 'library', post: '.' },
+      { pre: "Man: I'll try to ", word: 'check', post: ' it out then.' },
+    ]
+  },
+  {
+    title: 'Conversation 3 — Missed Class',
+    audio: 'A2-06-3-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-3-Past-Tense-Regular.mp3',
+    bank: ['mainly','check','reviewed','homework','do','paper','did','website'],
+    lines: [
+      { pre: 'Man: What did you ', word: 'do', post: ' in class?' },
+      { pre: 'Woman: The teacher just ', word: 'reviewed', post: ' past lessons.' },
+      { pre: 'Man: What ', word: 'did', post: ' she go over?' },
+      { pre: 'Woman: She ', word: 'mainly', post: ' talked about the essay assignment and how to write the ', pre2: '', word2: 'paper', post2: '.' },
+      { pre: 'Man: Did she give any ', word: 'homework', post: '?' },
+      { pre: 'Woman: Yes, but she posted it on the class ', word: 'website', post: '.' },
+      { pre: "Man: I'll ", word: 'check', post: ' it out then. Thanks.' },
+    ]
+  },
+  {
+    title: 'Conversation 4 — Zoom Friends',
+    audio: 'A2-06-4-Past-Tense-Regular.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-06-4-Past-Tense-Regular.mp3',
+    bank: ['work','buddies','seeing','last','touch','studied','still','talked'],
+    lines: [
+      { pre: 'Man: What did you do ', word: 'last', post: ' night?' },
+      { pre: 'Woman: I just stayed home and ', word: 'talked', post: ' with my friends on Zoom.' },
+      { pre: 'Man: Friends from ', word: 'work', post: '?' },
+      { pre: 'Woman: No, friends I ', word: 'studied', post: ' with in college.' },
+      { pre: "Man: That's so cool that you are ", word: 'still', post: ' friends.' },
+      { pre: 'Woman: We kind of lost ', word: 'touch', post: ' with each other.' },
+      { pre: 'Man: I should do that with my old army ', word: 'buddies', post: '.' },
+      { pre: 'Woman: We all enjoyed ', word: 'seeing', post: ' each other again.' },
+    ]
+  },
+];
+
+const FLASHCARDS = [
+  { en: 'I washed the dishes and mopped the floors.', ua: 'Я помив посуд і помив підлогу.' },
+  { en: 'Are you a clean freak?', ua: 'Ти шаленець чистоти?' },
+  { en: 'You can only put things off for so long.', ua: 'Не можна вічно відкладати справи.' },
+  { en: 'I watched a documentary. It was fascinating.', ua: 'Я дивився документальний фільм. Це було захопливо.' },
+  { en: 'This book piqued my interest.', ua: 'Ця книга зацікавила мене.' },
+  { en: 'I borrowed it from the library.', ua: 'Я позичив це з бібліотеки.' },
+  { en: 'I already learned a few things I didn\'t know.', ua: 'Я вже дізнався кілька речей, яких не знав.' },
+  { en: 'I missed class yesterday.', ua: 'Я пропустив заняття вчора.' },
+  { en: 'She posted it on the class website.', ua: 'Вона розмістила це на сайті класу.' },
+  { en: 'I just stayed home and talked on Zoom.', ua: 'Я просто залишився вдома і спілкувався у Zoom.' },
+  { en: 'We kind of lost touch with each other.', ua: 'Ми якось втратили зв\u2019язок одне з одним.' },
+  { en: 'We recently reunited on Facebook.', ua: 'Ми нещодавно возз\u2019єдналися у Facebook.' },
+];
+
+const SPEAKING = [
+  {
+    title: 'Діалог 1 з 4',
+    interview: false,
+    lines: [
+      { role: 'Студент А', text: 'Що ти робив(ла) вчора вдома?' },
+      { role: 'Студент Б', text: 'Я прибрав(ла): помив(ла) посуд і підлогу.' },
+      { role: 'Студент А', text: 'Ти часто прибираєш вдома?' },
+      { role: 'Студент Б', text: 'Не дуже, але квартира потребувала прибирання.' },
+      { role: 'Студент А', text: 'Я теж відкладав(ла) прибирання занадто довго.' },
+      { role: 'Студент Б', text: 'Так, але після прибирання добре себе почуваєш!' },
+      { role: 'Студент А', text: 'Абсолютно! Ти справжній(жня) шаленець чистоти.' },
+      { role: 'Студент Б', text: 'Може й так!' },
+    ]
+  },
+  {
+    title: 'Діалог 2 з 4',
+    interview: false,
+    lines: [
+      { role: 'Студент А', text: 'Що ти дивив(ла)ся минулого тижня?' },
+      { role: 'Студент Б', text: 'Я дивив(ла)ся документальний фільм про стародавні цивілізації.' },
+      { role: 'Студент А', text: 'Цікаво! Це було захопливо?' },
+      { role: 'Студент Б', text: 'Так! А ти зараз щось читаєш?' },
+      { role: 'Студент А', text: 'Так, я позичив(ла) книгу з бібліотеки.' },
+      { role: 'Студент Б', text: 'Можна я позичу після тебе?' },
+      { role: 'Студент А', text: 'Вибач, треба повернути до бібліотеки.' },
+      { role: 'Студент Б', text: 'Тоді я сам(а) перевірю там!' },
+    ]
+  },
+  {
+    title: 'Діалог 3 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      { role: 'Студент А', text: 'Що ти робив(ла) вчора ввечері?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи прибирав(ла) ти вдома цього тижня?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Яку книгу ти читав(ла) останнім часом?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи пропускав(ла) ти заняття в університеті або школі?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Ти переглядав(ла) документальні фільми цього місяця?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Ти спілкувався(лась) з друзями онлайн цього тижня?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи втрачав(ла) ти зв\u2019язок із старими друзями?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Де ти навчав(ла)ся і з ким підтримуєш зв\u2019язок?' },
+      { role: 'Студент Б', blank: true },
+    ]
+  },
+  {
+    title: 'Діалог 4 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      { role: 'Студент А', text: 'Що ти робив(ла) минулого вихідного?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Ти зустрічав(ла)ся зі старими друзями минулого року?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Які завдання ти виконував(ла) вдома минулого тижня?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Ти використовував(ла) Zoom чи інші відеодзвінки нещодавно?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи вивчив(ла) ти нещодавно щось нове та цікаве?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Ти відвідував(ла) бібліотеку в дитинстві?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Що тобі найбільше сподобалося в університеті або школі?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи слідкуєш ти за однокласниками у соцмережах?' },
+      { role: 'Студент Б', blank: true },
+    ]
+  },
+];
+
+const STEPS = [
+  { icon: '🎬', label: 'Watch' },
+  { icon: '📚', label: 'Слова' },
+  { icon: '🎧', label: 'Розмова 1' },
+  { icon: '🎧', label: 'Розмова 2' },
+  { icon: '🎧', label: 'Розмова 3' },
+  { icon: '🎧', label: 'Розмова 4' },
+  { icon: '🧩', label: 'Пазл' },
+  { icon: '📖', label: 'Читання' },
+  { icon: '🃏', label: 'Картки' },
+  { icon: '🗣️', label: 'Говоримо' },
+];
+
+const correctMap = {};
+const quizAnswered = {};
+const quizScores = { q1: null, q2: null, q3: null, q4: null };
+const puzzleScores = { p1: null, p2: null, p3: null, p4: null };
+const carState = { r: 0, sp: 0 };
+
+function buildStepper() {
+  let html = '';
+  STEPS.forEach((s, i) => {
+    html += '<button class="step-btn' + (i === 0 ? ' active' : '') + '" id="sbtn-' + i + '" onclick="goStep(' + i + ')">' +
+      '<span class="ic">' + s.icon + '</span><span>' + s.label + '</span></button>';
+  });
+  document.getElementById('stepper').innerHTML = html;
+}
+
+function goStep(i) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + i).classList.add('active');
+  document.getElementById('sbtn-' + i).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function markDone(i) {
+  const b = document.getElementById('sbtn-' + i);
+  if (b) b.classList.add('done');
+}
+
+function answerQuiz(qKey, qi, oi, ans, convIdx, btn) {
+  const ck = qKey + '-' + qi;
+  if (quizAnswered[ck]) return;
+  quizAnswered[ck] = true;
+  correctMap[ck] = (oi === ans);
+  const allOpts = btn.parentElement.querySelectorAll('.quiz-opt');
+  allOpts.forEach(b => b.disabled = true);
+  if (oi === ans) { btn.classList.add('correct'); }
+  else { btn.classList.add('wrong'); allOpts[ans].classList.add('correct'); }
+  const total = CONVS[convIdx].questions.length;
+  const allDone = Array.from({ length: total }, (_, k) => !!quizAnswered[qKey + '-' + k]).every(Boolean);
+  if (allDone) {
+    let got = 0;
+    for (let k = 0; k < total; k++) { if (correctMap[qKey + '-' + k]) got++; }
+    quizScores[qKey] = { got, total };
+    updateFab();
+    markDone(convIdx + 2);
+    document.getElementById('qresult-' + convIdx).innerHTML =
+      '<div class="quiz-result ' + (got === total ? 'pass' : 'fail') + '">' +
+      (got === total ? '🏆' : '💪') + ' Результат: ' + got + '/' + total + '</div>';
+  }
+}
+
+function buildConvs() {
+  CONVS.forEach((c, i) => {
+    const qKey = 'q' + (i + 1);
+    let qHtml = '';
+    c.questions.forEach((q, qi) => {
+      let optsHtml = '';
+      q.opts.forEach((o, oi) => {
+        optsHtml += '<button class="quiz-opt" onclick="answerQuiz(\'' + qKey + '\',' + qi + ',' + oi + ',' + q.ans + ',' + i + ',this)">' + o + '</button>';
+      });
+      qHtml += '<div class="quiz-q"><p>' + (qi + 1) + '. ' + q.q + '</p>' + optsHtml + '</div>';
+    });
+    const html =
+      '<div class="card"><h2>🎧 ' + c.title + '</h2>' +
+      '<img class="conv-img" src="' + c.img + '" alt="' + c.title + '">' +
+      '<audio controls style="display:block;width:100%;margin-bottom:16px;">' +
+        '<source src="' + c.audio + '"><source src="' + c.fallback + '"></audio>' +
+      qHtml + '<div id="qresult-' + i + '"></div></div>' +
+      '<div class="card"><div class="nav-row">' +
+        '<button class="nav-btn secondary" onclick="goStep(' + (i + 1) + ')">← Назад</button>' +
+        '<button class="nav-btn" onclick="goStep(' + (i + 3 > 6 ? 6 : i + 3) + ')">Далі →</button>' +
+      '</div></div>';
+    document.getElementById('panel-' + (i + 2)).innerHTML = html;
+  });
+}
+
+function makeSel(word, pi, bank) {
+  const shuffled = [...bank].sort(() => Math.random() - 0.5);
+  let o = '<option value="">—</option>';
+  shuffled.forEach(w => { o += '<option value="' + w + '">' + w + '</option>'; });
+  return '<select class="pzl-sel" data-ans="' + word + '" data-pi="' + pi + '">' + o + '</select>';
+}
+
+function buildPuzzles() {
+  let pHtml = '';
+  PUZZLES.forEach((pz, pi) => {
+    let lh = '';
+    pz.lines.forEach(ln => {
+      if (ln.skip) { lh += '<div class="pzl-line">' + ln.pre + '</div>'; return; }
+      lh += '<div class="pzl-line">' + ln.pre + makeSel(ln.word, pi, pz.bank) + (ln.post || '');
+      if (ln.pre2 !== undefined) { lh += ln.pre2 + makeSel(ln.word2, pi, pz.bank) + (ln.post2 || ''); }
+      lh += '</div>';
+    });
+    pHtml += '<div class="card" id="pzl-card-' + pi + '">' +
+      '<div style="font-weight:800;font-size:16px;margin-bottom:16px;">' + pz.title + '</div>' +
+      lh +
+      '<div class="pzl-audio-label">💡 Якщо треба — прослухай аудіо ще раз — ' + pz.title + '</div>' +
+      '<audio controls style="display:block;width:100%;"><source src="' + pz.audio + '"><source src="' + pz.fallback + '"></audio><br>' +
+      '<button class="check-btn" onclick="checkPuzzle(' + pi + ',\'p' + (pi + 1) + '\')">Перевірити</button>' +
+      '<div class="pzl-score" id="pzl-score-' + pi + '"></div></div>';
+  });
+  document.getElementById('puzzleContainer').innerHTML = pHtml;
+}
+
+function checkPuzzle(pi, pKey) {
+  const card = document.getElementById('pzl-card-' + pi);
+  const sels = card.querySelectorAll('.pzl-sel[data-pi="' + pi + '"]');
+  let got = 0;
+  sels.forEach(sel => {
+    sel.classList.remove('correct', 'wrong');
+    if (sel.value === sel.dataset.ans) { sel.classList.add('correct'); got++; }
+    else sel.classList.add('wrong');
+  });
+  puzzleScores[pKey] = { got, total: sels.length };
+  updateFab(); markDone(6);
+  document.getElementById('pzl-score-' + pi).textContent = 'Результат: ' + got + '/' + sels.length;
+}
+
+function buildReading() {
+  let rSlides = '';
+  CONVS.forEach((c, i) => {
+    let lines = c.text.map(l =>
+      '<div class="reading-line"><span class="reading-speaker">' + l.role + ':</span> ' + l.line + '</div>'
+    ).join('');
+    rSlides += '<div class="car-slide' + (i === 0 ? ' active' : '') + '" id="rslide-' + i + '">' +
+      '<div style="font-weight:800;margin-bottom:10px;color:var(--violet);">' + c.title + '</div>' +
+      '<div class="reading-conv">' + lines + '</div></div>';
+  });
+  document.getElementById('readingSlides').innerHTML = rSlides;
+}
+
+function buildFlashcards() {
+  let html = '';
+  FLASHCARDS.forEach((f, i) => {
+    html += '<div class="fc-card" id="fc-' + i + '" onclick="flipCard(' + i + ')">' +
+      '<div class="fc-inner">' +
+        '<div class="fc-front">' + f.en + '<div class="hint">🇬🇧 Перекладай українською</div></div>' +
+        '<div class="fc-back">' + f.ua + '</div>' +
+      '</div></div>';
+  });
+  document.getElementById('fcGrid').innerHTML = html;
+}
+function flipCard(i) { document.getElementById('fc-' + i).classList.toggle('flipped'); markDone(8); }
+let allFlipped = false;
+function flipAll() {
+  allFlipped = !allFlipped;
+  document.querySelectorAll('.fc-card').forEach(c => c.classList.toggle('flipped', allFlipped));
+}
+
+function buildSpeaking() {
+  let spSlides = '';
+  SPEAKING.forEach((d, i) => {
+    let lines = '';
+    d.lines.forEach(ln => {
+      if (ln.blank) {
+        lines += '<div class="sp-line"><span class="sp-role">' + ln.role + ':</span>' +
+          '<span class="sp-blank">відповідає про себе англійською...</span></div>';
+      } else {
+        lines += '<div class="sp-line"><span class="sp-role">' + ln.role + ':</span> ' + ln.text + '</div>';
+      }
+    });
+    spSlides += '<div class="car-slide' + (i === 0 ? ' active' : '') + '" id="spslide-' + i + '">' +
+      '<div style="font-weight:800;margin-bottom:10px;color:var(--violet);">' + d.title + '</div>' +
+      (d.note ? '<div class="sp-interview-note">' + d.note + '</div>' : '') +
+      lines + '</div>';
+  });
+  document.getElementById('speakingSlides').innerHTML = spSlides;
+}
+
+function carNav(id, dir) {
+  carState[id] = Math.max(0, Math.min(3, carState[id] + dir));
+  const idx = carState[id];
+  const prefix = id === 'r' ? 'rslide' : 'spslide';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.getElementById(id + 'prev').disabled = idx === 0;
+  document.getElementById(id + 'next').disabled = idx === 3;
+  document.getElementById(id + 'counter').textContent = (idx + 1) + ' / 4';
+  if (id === 'r' && idx === 3) markDone(7);
+  if (id === 'sp' && idx === 3) markDone(9);
+}
+
+function updateFab() {
+  let g = 0, t = 0;
+  Object.values(quizScores).forEach(s => { if (s) { g += s.got; t += s.total; } });
+  Object.values(puzzleScores).forEach(s => { if (s) { g += s.got; t += s.total; } });
+  document.getElementById('fabScore').textContent = g + '/' + t;
+}
+
+function openResults() {
+  let rows = '', g = 0, t = 0;
+  for (let i = 1; i <= 4; i++) {
+    const s = quizScores['q' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Quiz ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  for (let i = 1; i <= 4; i++) {
+    const s = puzzleScores['p' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Puzzle ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  document.getElementById('resultsBody').innerHTML = rows;
+  const pct = t > 0 ? Math.round(g / t * 100) : 0;
+  const medal = pct >= 90 ? '🏆' : pct >= 70 ? '🌟' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('resultsTotal').textContent = medal + ' ' + g + '/' + t + ' — ' + pct + '%';
+  let txt = 'A2-06 Past Tense Regular\n' + '─'.repeat(28) + '\n';
+  for (let i = 1; i <= 4; i++) { const s = quizScores['q' + i]; txt += 'Quiz ' + i + ': ' + (s ? s.got + '/' + s.total : '—') + '\n'; }
+  for (let i = 1; i <= 4; i++) { const s = puzzleScores['p' + i]; txt += 'Puzzle ' + i + ': ' + (s ? s.got + '/' + s.total : '—') + '\n'; }
+  txt += '─'.repeat(28) + '\nЗагалом: ' + g + '/' + t + ' (' + pct + '%) ' + medal;
+  document.getElementById('resultsText').value = txt;
+  document.getElementById('resultsModal').classList.add('open');
+}
+function closeResults() { document.getElementById('resultsModal').classList.remove('open'); }
+function copyResults() { const ta = document.getElementById('resultsText'); ta.select(); document.execCommand('copy'); }
+
+buildStepper();
+buildConvs();
+buildPuzzles();
+buildReading();
+buildFlashcards();
+buildSpeaking();
+</script>
+</body>
+</html>
